@@ -160,8 +160,10 @@ bash Post_DIANN_pipeline.sh    # canonical filter, detection gate, then classifi
 
 `Post_DIANN_pipeline.sh` submits the classification and plotting stages as jobs when `qsub` or
 `sbatch` is on the PATH and runs them in place otherwise. On a cluster, submit it as a job itself
-(8 slots x 4 GB, as `Complete_pipeline.sh` does). It took about 6 minutes per cohort on SHIROKANE,
-and classification and plotting under a minute each.
+(8 slots x 4 GB, as `Complete_pipeline.sh` does), and submit it from inside `scripts/` with the
+job's working directory there (SGE `-cwd`): inside a job the scripts find `config.sh` through the
+submission directory. It took about 6 minutes per cohort on SHIROKANE, and classification and
+plotting under a minute each.
 
 **Precision and the filter cascade.** Once `hotspot_detection_classification.tsv` exists, run
 `scripts/filter_cascade.py` from `scripts/` with the same cohort files, the paper's thresholds,
