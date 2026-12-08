@@ -99,6 +99,16 @@ or false positive; without it that stage is skipped. `--sample-map` (`run`, `sam
 injections of the same sample, which is what `--min-replicates` counts over.
 `example/colo205_truth.tsv` and `example/colo205_sample_map.tsv` are worked ones.
 
+`scripts/filter_cascade.py` then counts true and false calls after each filter in turn and
+prints the precision, optionally leaving out samples that cannot be scored (pools, samples with
+no genomic data).
+
+## Reproducing the paper
+
+[`docs/REPRODUCE_PAPER.md`](docs/REPRODUCE_PAPER.md) has the jPOST accessions (JPST004855,
+JPST004861), the exact DIA-NN 2.0.2 commands, the paper's settings (`--min-replicates 2`), how
+precision is computed against Tables 1 and 2, and the call counts to expect.
+
 ## Citation
 
 *[to be added on publication]*
